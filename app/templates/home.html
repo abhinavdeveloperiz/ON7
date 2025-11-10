@@ -1,0 +1,533 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="min-h-screen bg-white text-black" style="font-family: 'Inter', sans-serif;">
+
+    <!--  HERO CAROUSEL -->
+    <section
+        class="relative mt-24 w-11/12 sm:w-[90%] md:w-[90%] lg:w-[90%] mx-auto rounded-3xl overflow-hidden shadow-xl">
+
+        <div id="carouselSlides" class="relative h-[250px] md:h-[350px]">
+
+            <!-- Slide 1 -->
+            <div class="carousel-slide absolute inset-0 bg-cover bg-center transition-opacity duration-700"
+                style="background-image: url('https://media.istockphoto.com/id/1462789165/photo/little-girl-in-dress-on-flowers-background.jpg?s=612x612&w=0&k=20&c=N4dDGj35HuyCFtxnTCvvb0M9QBOFcxD1v_KJAjfMaQI=');">
+                <div class="absolute inset-0 bg-black/50"></div>
+
+                <div class="relative h-full flex flex-col justify-center items-center text-center text-white px-6">
+                    <h2 class="text-4xl md:text-6xl font-bold mb-4 uppercase">Premium Kids Fashion</h2>
+                    <p class="text-lg md:text-xl text-gray-200 mb-6 uppercase">
+                        Comfort meets style for the modern kid
+                    </p>
+                    <a href="/products"
+                        class="bg-white text-black px-4 py-3 font-semibold hover:bg-gray-200 transition">
+                        Shop Now
+                    </a>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="carousel-slide absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-700"
+                style="background-image: url('https://growthspurtz.co.uk/cdn/shop/collections/pexels-photo-2381164_bacd2caf-0d01-43f7-863a-f7dfe0aba042_1200x1200.jpg?v=1593960104');">
+                <div class="absolute inset-0 bg-black/50"></div>
+
+                <div class="relative h-full flex flex-col justify-center items-center text-center text-white px-6">
+                    <h2 class="text-4xl md:text-6xl font-bold mb-4 uppercase">Trendy Wear</h2>
+                    <p class="text-lg md:text-xl text-gray-200 mb-6 uppercase">
+                        Cozy, stylish & premium quality
+                    </p>
+
+                    <a href="/products"
+                        class="bg-white text-black px-4 py-3 font-semibold hover:bg-gray-200 transition">
+                        Explore Now
+                    </a>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="carousel-slide absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-700"
+                style="background-image: url('https://img.freepik.com/free-photo/expressive-kids-are-posing-house_344912-2603.jpg?semt=ais_hybrid&w=740&q=80');">
+                <div class="absolute inset-0 bg-black/50"></div>
+
+                <div class="relative h-full flex flex-col justify-center items-center text-center text-white px-6">
+                    <h2 class="text-4xl md:text-6xl font-bold mb-4 uppercase">New Arrivals</h2>
+                    <p class="text-lg md:text-xl text-gray-200 mb-6 uppercase">
+                        Bright. Colorful. Comfortable.
+                    </p>
+
+                    <!-- ✅ Converted to a link -->
+                    <a href="#new" class="bg-white text-black px-4 py-3 font-semibold hover:bg-gray-200 transition">
+                        View Collection
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- Slider Controls -->
+        <button id="prevBtn" class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/10 text-white p-3 rounded-full">
+            ❮
+        </button>
+        <button id="nextBtn" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/10 text-white p-3 rounded-full">
+            ❯
+        </button>
+
+        <!-- Slide Indicators -->
+        <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+            <span class="dot w-3 h-3 rounded-full bg-white/40 cursor-pointer"></span>
+            <span class="dot w-3 h-3 rounded-full bg-white/40 cursor-pointer"></span>
+            <span class="dot w-3 h-3 rounded-full bg-white/40 cursor-pointer"></span>
+        </div>
+
+    </section>
+
+    <!-- ✅ CAROUSEL SCRIPT -->
+    <script>
+        let slides = document.querySelectorAll(".carousel-slide");
+        let dots = document.querySelectorAll(".dot");
+        let current = 0;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.style.opacity = i === index ? "1" : "0";
+                dots[i].classList.toggle("bg-white", i === index);
+                dots[i].classList.toggle("bg-white/40", i !== index);
+            });
+            current = index;
+        }
+
+        document.getElementById("nextBtn").onclick = () => {
+            showSlide((current + 1) % slides.length);
+        };
+
+        document.getElementById("prevBtn").onclick = () => {
+            showSlide((current - 1 + slides.length) % slides.length);
+        };
+
+        dots.forEach((dot, i) => {
+            dot.onclick = () => showSlide(i);
+        });
+
+        // Auto slide
+        setInterval(() => {
+            showSlide((current + 1) % slides.length);
+        }, 5000);
+
+        showSlide(0);
+    </script>
+
+
+
+
+
+
+    <!-- ✅ CATEGORIES SCROLLER -->
+    <section class="max-w-7xl mx-auto px-4 py-12">
+
+        <h2 class="text-2xl font-bold mb-12 uppercase">Shop by Categories</h2>
+
+        <!-- SCROLL WRAPPER -->
+        <div class="flex gap-6 overflow-x-auto pb-4 scrollbar-hide md:grid md:grid-cols-6 md:gap-8 md:overflow-visible">
+
+            <!-- Category 1 -->
+            <div class="flex flex-col items-center min-w-[120px]">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhWzlqQIfCylKF3fp05nW4t-9fOEK3V9R_mg&s"
+                    class="w-28 h-28 rounded-full object-cover shadow-md">
+                <p class="mt-3 text-sm font-medium text-center">Joggers</p>
+            </div>
+
+            <!-- Category 2 -->
+            <div class="flex flex-col items-center min-w-[120px]">
+                <img src="https://m.media-amazon.com/images/I/519hYu5ACZL._AC_UY1100_.jpg"
+                    class="w-28 h-28 rounded-full object-cover shadow-md">
+                <p class="mt-3 text-sm font-medium text-center">Hoodies</p>
+            </div>
+
+            <!-- Category 3 -->
+            <div class="flex flex-col items-center min-w-[120px]">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPQGYcZQy8xohPgA5NnL6G8rOxJdn83oEEtg&s"
+                    class="w-28 h-28 rounded-full object-cover shadow-md">
+                <p class="mt-3 text-sm font-medium text-center">Shorts</p>
+            </div>
+
+            <!-- Category 4 -->
+            <div class="flex flex-col items-center min-w-[120px]">
+                <img src="https://www.crazytoes.in/cdn/shop/products/boys-new-design-long-sleeve-kids-t-shirt-playful-football-fun-825067.jpg?v=1697205868"
+                    class="w-28 h-28 rounded-full object-cover shadow-md">
+                <p class="mt-3 text-sm font-medium text-center">T-Shirts</p>
+            </div>
+
+            <!-- Category 5 -->
+            <div class="flex flex-col items-center min-w-[120px]">
+                <img src="https://thehouseofrare.com/cdn/shop/files/OXOTBLUE00021-vmake.webp?v=1743512164"
+                    class="w-28 h-28 rounded-full object-cover shadow-md">
+                <p class="mt-3 text-sm font-medium text-center">Shirts</p>
+            </div>
+
+            <!-- Category 6 -->
+            <div class="flex flex-col items-center min-w-[120px]">
+                <img src="https://attracosports.com/cdn/shop/files/BLA9_0d7212b0-32b5-49a6-920d-9fd07ea0263d.jpg?v=1755081380"
+                    class="w-28 h-28 rounded-full object-cover shadow-md">
+                <p class="mt-3 text-sm font-medium text-center">Tennis Dresses</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- PRODUCTS GRID -->
+    <section class="max-w-7xl mx-auto px-4 py-12" id="new">
+
+        <div class="flex justify-between items-center mb-8">
+            <h3 class="text-2xl font-bold uppercase">New Arrivals</h3>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4">
+
+            <!-- Product Card 1 -->
+            <a href="/product/details" class="cursor-pointer group mb-6">
+                <div class="aspect-[3/4] bg-gray-100 overflow-hidden shadow-md">
+                    <img src="https://images.pexels.com/photos/3661350/pexels-photo-3661350.jpeg"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                </div>
+                <div class="mt-3">
+                    <p class="text-xs text-gray-500 uppercase">T-Shirt</p>
+                    <h4 class="font-semibold">Kids Oversized Tee</h4>
+                    <p class="text-sm text-gray-600">Black • Unisex</p>
+                    
+                      <div class="mt-1 flex items-center gap-2">
+                        <p class="font-bold text-lg text-black">₹1999</p> 
+                        <p class="text-gray-500 line-through text-sm">₹4599</p> 
+                    </div>
+
+                    <!-- ✅ Add to Cart -->
+                    <button class="px-6 mt-3 bg-black text-white py-2 font-medium hover:bg-gray-800 transition">
+                        <i class="fa-solid fa-cart-shopping mr-2"></i>Add to Cart
+                    </button>
+                </div>
+            </a>
+
+            <!-- Product Card 2 -->
+            <a href="/product/details" class="cursor-pointer group mb-6">
+                <div class="aspect-[3/4] bg-gray-100 overflow-hidden shadow-md">
+                    <img src="https://img.freepik.com/free-photo/portrait-cool-teenage-boy-wearing-hoodie_23-2149085833.jpg?semt=ais_hybrid&w=740&q=80"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                </div>
+                <div class="mt-3">
+                    <p class="text-xs text-gray-500 uppercase">Hoodie</p>
+                    <h4 class="font-semibold">Kids Zip Hoodie</h4>
+                    <p class="text-sm text-gray-600">Graphite • Boy</p>
+
+                      <div class="mt-1 flex items-center gap-2">
+                        <p class="font-bold text-lg text-black">₹1199</p> 
+                        <p class="text-gray-500 line-through text-sm">₹2299</p> 
+                    </div>
+
+                    <!-- ✅ Add to Cart -->
+                    <button class="px-6 mt-3 bg-black text-white py-2 font-medium hover:bg-gray-800 transition">
+                        <i class="fa-solid fa-cart-shopping mr-2"></i>Add to Cart
+                    </button>
+                </div>
+            </a>
+
+            <!-- Product Card 3 -->
+            <a href="/product/details" class="cursor-pointer group mb-6">
+                <div class="aspect-[3/4] bg-gray-100 overflow-hidden shadow-md">
+                    <img src="https://www.lahalle.com/on/demandware.static/-/Sites-lahalle_master/default/dwcaf6fe13/ensemble-jogging-sweat-et-pantalon-coton-bleu-marine-fille-vue1-36165610922191011.jpg"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                </div>
+                <div class="mt-3">
+                    <p class="text-xs text-gray-500 uppercase">Joggers</p>
+                    <h4 class="font-semibold">Kids Joggers</h4>
+                    <p class="text-sm text-gray-600">Melange • Girl</p>
+                      <div class="mt-1 flex items-center gap-2">
+                        <p class="font-bold text-lg text-black">₹999</p> 
+                        <p class="text-gray-500 line-through text-sm">₹1299</p> 
+                    </div>
+
+                    <!-- ✅ Add to Cart -->
+                    <button class="px-6 mt-3 bg-black text-white py-2 font-medium hover:bg-gray-800 transition">
+                        <i class="fa-solid fa-cart-shopping mr-2"></i>Add to Cart
+                    </button>
+                </div>
+            </a>
+
+            <!-- Product Card 4 -->
+            <a href="/product/details" class="cursor-pointer group mb-6">
+                <div class="aspect-[3/4] bg-gray-100 overflow-hidden shadow-md">
+                    <img src="https://gemo-gemo-fr-storage.omn.proximis.com/Imagestorage/imagesSynchro/1534/1848/2aa37038f454fa26507df57c4be1f36de84e879c_816420_6.jpeg"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                </div>
+
+                <div class="mt-3">
+                    <p class="text-xs text-gray-500 uppercase">Shorts</p>
+                    <h4 class="font-semibold">Kids Summer Shorts</h4>
+                    <p class="text-sm text-gray-600">Cotton Candy • Girl</p>
+
+                    <div class="mt-1 flex items-center gap-2">
+                        <p class="font-bold text-lg text-black">₹899</p> 
+                        <p class="text-gray-500 line-through text-sm">₹1299</p> 
+                    </div>
+
+                    <button class="px-6 mt-3 bg-black text-white py-2 font-medium hover:bg-gray-800 transition">
+                        <i class="fa-solid fa-cart-shopping mr-2"></i>Add to Cart
+                    </button>
+                </div>
+            </a>
+
+
+        </div>
+
+    </section>
+</div>
+
+
+
+
+
+
+
+<style>
+    .compare-wrapper img {
+        pointer-events: none;
+        /* keeps link clickable while images are not */
+    }
+</style>
+
+<!-- ========== SLIDER TEMPLATE (USE FOR BOTH) ========== -->
+<div class="block mx-auto max-w-7xl py-10">
+    <div class="compare-wrapper relative w-full h-[60vh] overflow-hidden md:rounded-xl select-none">
+
+        <!-- LEFT IMAGE -->
+        <img src="https://img.freepik.com/free-photo/full-length-portrait-cute-little-girl-hat_171337-13768.jpg?semt=ais_hybrid&w=740&q=80"
+            class="absolute inset-0 w-full h-full object-cover">
+
+        <!-- RIGHT IMAGE MASKED -->
+        <div class="compare-mask absolute inset-0 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1578897366846-358bb1c2412a?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8a2lkcyUyMGRyZXNzfGVufDB8fDB8fHww&fm=jpg&q=60&w=3000"
+                class="absolute inset-0 w-full h-full object-cover">
+        </div>
+
+        <!-- CENTER SLIDER BAR -->
+        <div class="compare-bar absolute top-0 bottom-0 w-1 bg-white/70"></div>
+
+        <!-- CENTER SLIDER HANDLE -->
+        <div
+            class="compare-handle absolute top-1/2 -translate-y-1/2 w-12 h-12 bg-white text-black rounded-full shadow-xl flex items-center justify-center cursor-grab z-20">
+            ⇆
+        </div>
+
+        <!-- TEXT -->
+        <div
+            class="absolute inset-0 flex flex-col items-center justify-center text-white text-center pointer-events-none">
+            <h2 class="text-3xl font-bold uppercase">Kids vs Premium</h2>
+            <p class="text-lg mt-1">Slide to explore the differences</p>
+        </div>
+
+    </div>
+</div>
+
+<!-- ========== SECOND SLIDER ========== -->
+<div class="block mx-auto max-w-7xl py-10">
+    <div class="compare-wrapper relative w-full h-[60vh] overflow-hidden md:rounded-xl select-none">
+
+        <!-- LEFT IMAGE -->
+        <img src="https://media.istockphoto.com/id/1462789165/photo/little-girl-in-dress-on-flowers-background.jpg?s=612x612&w=0&k=20&c=N4dDGj35HuyCFtxnTCvvb0M9QBOFcxD1v_KJAjfMaQI="
+            class="absolute inset-0 w-full h-full object-cover">
+
+        <!-- RIGHT IMAGE MASKED -->
+        <div class="compare-mask absolute inset-0 overflow-hidden">
+            <img src="https://growthspurtz.co.uk/cdn/shop/collections/pexels-photo-2381164_bacd2caf-0d01-43f7-863a-f7dfe0aba042_1200x1200.jpg?v=1593960104"
+                class="absolute inset-0 w-full h-full object-cover">
+        </div>
+
+        <!-- CENTER SLIDER BAR -->
+        <div class="compare-bar absolute top-0 bottom-0 w-1 bg-white/70"></div>
+
+        <!-- CENTER SLIDER HANDLE -->
+        <div
+            class="compare-handle absolute top-1/2 -translate-y-1/2 w-12 h-12 bg-white text-black rounded-full shadow-xl flex items-center justify-center cursor-grab z-20">
+            ⇆
+        </div>
+
+        <!-- TEXT -->
+        <div
+            class="absolute inset-0 flex flex-col items-center justify-center text-white text-center pointer-events-none">
+            <h2 class="text-3xl font-bold uppercase">Kids vs Premium</h2>
+            <p class="text-lg mt-1">Slide to explore the differences</p>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- ✅ FULLY FUNCTIONAL JAVASCRIPT -->
+<script>
+    document.querySelectorAll(".compare-wrapper").forEach(wrapper => {
+
+        const mask = wrapper.querySelector(".compare-mask");
+        const bar = wrapper.querySelector(".compare-bar");
+        const handle = wrapper.querySelector(".compare-handle");
+
+        let dragging = false;
+
+        // ✅ Set slider to exact center on load
+        const rect = wrapper.getBoundingClientRect();
+        const centerX = rect.width / 2;
+
+        mask.style.width = centerX + "px";
+        bar.style.left = centerX + "px";
+        handle.style.left = centerX + "px";
+
+        const start = (e) => {
+            e.preventDefault();
+            dragging = true;
+            handle.classList.add("cursor-grabbing");
+        };
+
+        const stop = () => {
+            dragging = false;
+            handle.classList.remove("cursor-grabbing");
+        };
+
+        const move = (e) => {
+            if (!dragging) return;
+
+            const bounds = wrapper.getBoundingClientRect();
+            let x = (e.touches ? e.touches[0].clientX : e.clientX) - bounds.left;
+
+            x = Math.max(0, Math.min(x, bounds.width));
+
+            mask.style.width = x + "px";
+            bar.style.left = x + "px";
+            handle.style.left = x + "px";
+        };
+
+        handle.addEventListener("mousedown", start);
+        handle.addEventListener("touchstart", start);
+
+        window.addEventListener("mouseup", stop);
+        window.addEventListener("touchend", stop);
+
+        window.addEventListener("mousemove", move);
+        window.addEventListener("touchmove", move);
+    });
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="max-w-7xl mx-auto px-4 py-14 overflow-hidden">
+    <h2 class="text-2xl font-bold mb-8 uppercase">What Parents Say</h2>
+
+    <!-- Outer wrapper -->
+    <div class="relative w-full overflow-hidden">
+
+        <!-- Slider Track -->
+        <div id="testimonialTrack" class="flex gap-6 transition-transform duration-700 ease-out">
+
+            <!-- Slide 1 -->
+            <div class="min-w-[300px] md:min-w-[350px] bg-white shadow-md p-6 rounded-xl border">
+                <p class="text-gray-700 italic">
+                    “Absolutely love the fabric quality! My kids feel so comfortable wearing ON7.”
+                </p>
+                <div class="mt-4 font-semibold">— Priya Sharma</div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="min-w-[300px] md:min-w-[350px] bg-white shadow-md p-6 rounded-xl border">
+                <p class="text-gray-700 italic">
+                    “Best oversized fits! Looks super stylish and premium.”
+                </p>
+                <div class="mt-4 font-semibold">— Rahul Verma</div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="min-w-[300px] md:min-w-[350px] bg-white shadow-md p-6 rounded-xl border">
+                <p class="text-gray-700 italic">
+                    “Great variety and the colors are amazing. My daughter loves them.”
+                </p>
+                <div class="mt-4 font-semibold">— Ananya Gupta</div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="min-w-[300px] md:min-w-[350px] bg-white shadow-md p-6 rounded-xl border">
+                <p class="text-gray-700 italic">
+                    “Perfect sizes and the stitching is excellent. Highly recommended!”
+                </p>
+                <div class="mt-4 font-semibold">— Meera Kapoor</div>
+            </div>
+
+            <!-- Slide 5 -->
+            <div class="min-w-[300px] md:min-w-[350px] bg-white shadow-md p-6 rounded-xl border">
+                <p class="text-gray-700 italic">
+                    “My son loves the comfort and I love the pricing. Win-win!”
+                </p>
+                <div class="mt-4 font-semibold">— Vikram Jain</div>
+            </div>
+
+            <!-- Clone slides for infinite smooth loop -->
+            <!-- (duplicate first 3 slides) -->
+            <div class="min-w-[300px] md:min-w-[350px] bg-white shadow-md p-6 rounded-xl border">
+                <p class="text-gray-700 italic">
+                    “Absolutely love the fabric quality! My kids feel so comfortable wearing ON7.”
+                </p>
+                <div class="mt-4 font-semibold">— Priya Sharma</div>
+            </div>
+            <div class="min-w-[300px] md:min-w-[350px] bg-white shadow-md p-6 rounded-xl border">
+                <p class="text-gray-700 italic">
+                    “Best oversized fits! Looks super stylish and premium.”
+                </p>
+                <div class="mt-4 font-semibold">— Rahul Verma</div>
+            </div>
+            <div class="min-w-[300px] md:min-w-[350px] bg-white shadow-md p-6 rounded-xl border">
+                <p class="text-gray-700 italic">
+                    “Great variety and the colors are amazing. My daughter loves them.”
+                </p>
+                <div class="mt-4 font-semibold">— Ananya Gupta</div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<script>
+    const track = document.getElementById("testimonialTrack");
+
+    let index = 0;
+    const cardWidth = 350 + 24; // card width + gap = approx 374px
+
+    function autoScroll() {
+        index++;
+        track.style.transform = `translateX(-${index * cardWidth}px)`;
+
+        // Reset when reaching end of clone slides
+        if (index === 8) {
+            setTimeout(() => {
+                track.style.transition = "none";
+                index = 0;
+                track.style.transform = `translateX(0)`;
+                void track.offsetWidth;
+                track.style.transition = "transform 0.7s ease-out";
+            }, 700);
+        }
+    }
+
+    setInterval(autoScroll, 3000); // Auto-scroll every 3s
+</script>
+
+
+
+{% endblock %}

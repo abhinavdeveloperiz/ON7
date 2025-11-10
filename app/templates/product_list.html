@@ -1,0 +1,208 @@
+{% extends 'base.html'%}
+{% load static %}
+{% block content %}
+
+
+<section class="max-w-7xl mx-auto px-4 py-8 mt-24">
+
+    <!-- ================== FILTER BAR ================== -->
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold uppercase">All Products</h2>
+
+        <!-- Filter Button -->
+        <button onclick="openFilter()"
+            class="flex items-center gap-2 px-4 py-2 border border-black rounded-lg hover:bg-gray-100 transition">
+            <i class="fa-solid fa-filter"></i> Filter
+        </button>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4">
+
+        <!-- Product Card 1 -->
+        <a href="/product/details" class="cursor-pointer group mb-6">
+            <div class="aspect-[3/4] bg-gray-100 overflow-hidden shadow-md">
+                <img src="https://images.pexels.com/photos/3661350/pexels-photo-3661350.jpeg"
+                    class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            </div>
+            <div class="mt-3">
+                <p class="text-xs text-gray-500 uppercase">T-Shirt</p>
+                <h4 class="font-semibold">Kids Oversized Tee</h4>
+                <p class="text-sm text-gray-600">Black • Unisex</p>
+                
+                  <div class="mt-1 flex items-center gap-2">
+                        <p class="font-bold text-lg text-black">₹899</p> 
+                        <p class="text-gray-500 line-through text-sm">₹1299</p> 
+                    </div>
+
+                <!-- ✅ Add to Cart -->
+                <button class="px-6 mt-3 bg-black text-white py-2 font-medium hover:bg-gray-800 transition">
+                    <i class="fa-solid fa-cart-shopping mr-2"></i>Add to Cart
+                </button>
+            </div>
+        </a>
+
+        <!-- Product Card 2 -->
+        <a href="/product/details" class="cursor-pointer group mb-6">
+            <div class="aspect-[3/4] bg-gray-100 overflow-hidden shadow-md">
+                <img src="https://img.freepik.com/free-photo/portrait-cool-teenage-boy-wearing-hoodie_23-2149085833.jpg?semt=ais_hybrid&w=740&q=80"
+                    class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            </div>
+            <div class="mt-3">
+                <p class="text-xs text-gray-500 uppercase">Hoodie</p>
+                <h4 class="font-semibold">Kids Zip Hoodie</h4>
+                <p class="text-sm text-gray-600">Graphite • Boy</p>
+                
+                  <div class="mt-1 flex items-center gap-2">
+                        <p class="font-bold text-lg text-black">₹2999</p> 
+                        <p class="text-gray-500 line-through text-sm">₹4999</p> 
+                    </div>
+
+                <!-- ✅ Add to Cart -->
+                <button class="px-6 mt-3 bg-black text-white py-2 font-medium hover:bg-gray-800 transition">
+                    <i class="fa-solid fa-cart-shopping mr-2"></i>Add to Cart
+                </button>
+            </div>
+        </a>
+
+        <!-- Product Card 3 -->
+        <a href="/product/details" class="cursor-pointer group mb-6">
+            <div class="aspect-[3/4] bg-gray-100 overflow-hidden shadow-md">
+                <img src="https://www.lahalle.com/on/demandware.static/-/Sites-lahalle_master/default/dwcaf6fe13/ensemble-jogging-sweat-et-pantalon-coton-bleu-marine-fille-vue1-36165610922191011.jpg"
+                    class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            </div>
+            <div class="mt-3">
+                <p class="text-xs text-gray-500 uppercase">Joggers</p>
+                <h4 class="font-semibold">Kids Joggers</h4>
+                <p class="text-sm text-gray-600">Melange • Girl</p>
+                
+                  <div class="mt-1 flex items-center gap-2">
+                        <p class="font-bold text-lg text-black">₹499</p> 
+                        <p class="text-gray-500 line-through text-sm">₹1299</p> 
+                    </div>
+
+                <!-- ✅ Add to Cart -->
+                <button class="px-6 mt-3 bg-black text-white py-2 font-medium hover:bg-gray-800 transition">
+                    <i class="fa-solid fa-cart-shopping mr-2"></i>Add to Cart
+                </button>
+            </div>
+        </a>
+
+        <!-- Product Card 4 -->
+        <a href="/product/details" class="cursor-pointer group mb-6">
+            <div class="aspect-[3/4] bg-gray-100 overflow-hidden shadow-md">
+                <img src="https://gemo-gemo-fr-storage.omn.proximis.com/Imagestorage/imagesSynchro/1534/1848/2aa37038f454fa26507df57c4be1f36de84e879c_816420_6.jpeg"
+                    class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            </div>
+            <div class="mt-3">
+                <p class="text-xs text-gray-500 uppercase">Shorts</p>
+                <h4 class="font-semibold">Kids Summer Shorts</h4>
+                <p class="text-sm text-gray-600">Cotton Candy • Girl</p>
+                
+                <div class="mt-1 flex items-center gap-2">
+                        <p class="font-bold text-lg text-black">₹699</p> 
+                        <p class="text-gray-500 line-through text-sm">₹1699</p> 
+                </div>
+
+                <!-- ✅ Add to Cart -->
+                <button class="px-6 mt-3 bg-black text-white py-2 font-medium hover:bg-gray-800 transition">
+                    <i class="fa-solid fa-cart-shopping mr-2"></i>Add to Cart
+                </button>
+            </div>
+        </a>
+
+    </div>
+</section>
+
+
+
+
+<div id="filterDrawer"
+    class="fixed top-0 right-0 w-80 h-full bg-white shadow-xl z-50 translate-x-full transition-transform duration-300 overflow-y-auto">
+
+    <!-- Header -->
+    <div class="flex justify-between items-center px-4 py-4 border-b">
+        <h3 class="text-lg font-semibold">Filters</h3>
+        <button onclick="closeFilter()" class="text-gray-600 text-5xl">&times;</button>
+    </div>
+
+    <!-- ✅ FORM START -->
+    <form method="GET" class="p-4">
+
+        <!-- CATEGORY FILTER -->
+        <div class="mb-6">
+            <h4 class="font-semibold mb-2">Category</h4>
+            <div class="space-y-1 text-sm">
+                <label><input type="checkbox" name="category" value="Joggers"> Joggers</label><br>
+                <label><input type="checkbox" name="category" value="Hoodies"> Hoodies</label><br>
+                <label><input type="checkbox" name="category" value="Shorts"> Shorts</label><br>
+                <label><input type="checkbox" name="category" value="T-Shirts"> T-Shirts</label><br>
+                <label><input type="checkbox" name="category" value="Shirts"> Shirts</label><br>
+                <label><input type="checkbox" name="category" value="Tennis Dresses"> Tennis Dresses</label>
+            </div>
+        </div>
+
+        <!-- COLOR FILTER -->
+        <div class="mb-6">
+            <h4 class="font-semibold mb-2">Colors</h4>
+            <div class="space-y-1 text-sm">
+                <label><input type="checkbox" name="color" value="Melange"> Melange</label><br>
+                <label><input type="checkbox" name="color" value="Graphite"> Graphite</label><br>
+                <label><input type="checkbox" name="color" value="Navy Blue"> Navy Blue</label><br>
+                <label><input type="checkbox" name="color" value="Black"> Black</label><br>
+                <label><input type="checkbox" name="color" value="Pink"> Pink</label><br>
+                <label><input type="checkbox" name="color" value="Vanilla"> Vanilla</label><br>
+                <label><input type="checkbox" name="color" value="Sky Blue"> Sky Blue</label><br>
+                <label><input type="checkbox" name="color" value="Cotton Candy"> Cotton Candy</label><br>
+                <label><input type="checkbox" name="color" value="Off White"> Off White</label>
+            </div>
+        </div>
+
+        <!-- PRICE FILTER -->
+        <div class="mb-6">
+            <h4 class="font-semibold mb-2">Price Range</h4>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="text-sm text-gray-600">Min</label>
+                    <input type="number" name="min_price" placeholder="₹0"
+                        class="w-full border px-3 py-2 rounded focus:ring-1 focus:ring-black">
+                </div>
+
+                <div>
+                    <label class="text-sm text-gray-600">Max</label>
+                    <input type="number" name="max_price" placeholder="₹2000"
+                        class="w-full border px-3 py-2 rounded focus:ring-1 focus:ring-black">
+                </div>
+            </div>
+        </div>
+
+        <!-- ✅ APPLY BUTTON (NOW WORKING) -->
+        <button type="submit" class="w-full bg-black text-white py-3 mt-4 rounded-lg font-medium">
+            Apply Filters
+        </button>
+
+    </form>
+    <!-- ✅ FORM END -->
+
+</div>
+
+
+
+<!-- BACKDROP -->
+<div id="backdrop" class="fixed inset-0 bg-black/40 hidden" onclick="closeFilter()"></div>
+
+<!-- ================= JS ================= -->
+<script>
+    function openFilter() {
+        document.getElementById('filterDrawer').classList.remove('translate-x-full');
+        document.getElementById('backdrop').classList.remove('hidden');
+    }
+    function closeFilter() {
+        document.getElementById('filterDrawer').classList.add('translate-x-full');
+        document.getElementById('backdrop').classList.add('hidden');
+    }
+</script>
+
+
+
+{% endblock %}

@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<section class="max-w-7xl mx-auto px-4 py-10 mt-24">
+
+    <h2 class="text-2xl font-bold mb-8 uppercase">Your Cart</h2>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+
+        <!-- ✅ LEFT SIDE — CART ITEMS -->
+        <div class="lg:col-span-2">
+            <div class="space-y-6">
+
+                <!-- Single Cart Item -->
+                <div class="flex gap-4 items-center border-b pb-4 hover:shadow-xl p-6 rounded-3xl">
+
+                    <!-- Product Image -->
+                    <img src="https://images.pexels.com/photos/3661350/pexels-photo-3661350.jpeg"
+                        class="w-24 h-28 object-cover rounded shadow">
+
+                    <!-- Details -->
+                    <div class="flex-1">
+                        <h3 class="text-lg font-semibold">Kids Oversized Tee</h3>
+                        <p class="text-gray-600 text-sm">Black • Unisex</p>
+                        <p class="font-bold mt-1">₹699</p>
+
+                        <!-- Quantity -->
+                        <div class="flex items-center gap-3 mt-3">
+                            <label class="text-sm text-gray-600">Qty:</label>
+                            <input type="number" min="1" value="1"
+                                class="w-16 border rounded px-2 py-1 focus:ring-1 focus:ring-black">
+                        </div>
+                    </div>
+
+                    <!-- Delete Button -->
+                    <button class="text-red-600 text-xl hover:text-red-800">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+
+                <!-- Duplicate Example Item -->
+                <div class="flex gap-4 items-center border-b pb-4 hover:shadow-xl p-6 rounded-3xl">
+
+                    <img src="https://images.pexels.com/photos/3661350/pexels-photo-3661350.jpeg"
+                        class="w-24 h-28 object-cover rounded shadow">
+
+                    <div class="flex-1">
+                        <h3 class="text-lg font-semibold">Kids Oversized Tee</h3>
+                        <p class="text-gray-600 text-sm">Black • Unisex</p>
+                        <p class="font-bold mt-1">₹699</p>
+
+                        <div class="flex items-center gap-3 mt-3">
+                            <label class="text-sm text-gray-600">Qty:</label>
+                            <input type="number" min="1" value="1"
+                                class="w-16 border rounded px-2 py-1 focus:ring-1 focus:ring-black">
+                        </div>
+                    </div>
+
+                    <button class="text-red-600 text-xl hover:text-red-800">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ✅ RIGHT SIDE — ORDER SUMMARY -->
+        <div class="lg:col-span-1">
+            <div class="p-6 border rounded-xl bg-gray-50 shadow-sm sticky top-24 hover:shadow-xl">
+
+                <h3 class="text-xl font-semibold mb-6">Order Summary</h3>
+
+                <!-- Subtotal -->
+                <div class="flex justify-between text-gray-700 mb-3">
+                    <p>Subtotal</p>
+                    <p>₹1,398</p>
+                </div>
+
+                <!-- Discount -->
+                <div class="flex justify-between text-gray-700 mb-3">
+                    <p>Discount</p>
+                    <p class="text-green-600 font-semibold">– ₹200</p>
+                </div>
+
+                <!-- Total After Discount -->
+                <div class="flex justify-between text-gray-700 mb-3">
+                    <p>Discounted Total</p>
+                    <p class="font-semibold">₹1,198</p>
+                </div>
+
+                <!-- Shipping -->
+                <div class="flex justify-between text-gray-700 mb-3">
+                    <p>Shipping</p>
+                    <p>₹0</p>
+                </div>
+
+                <!-- Final Total -->
+                <div class="flex justify-between font-bold text-lg border-t pt-4">
+                    <p>Total Payable</p>
+                    <p>₹1,198</p>
+                </div>
+
+                <!-- Checkout -->
+                <a href="/checkout"
+                    class="block mt-6 bg-black text-white text-center py-3 rounded-lg font-semibold hover:bg-gray-800 transition">
+                    Proceed to Checkout
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

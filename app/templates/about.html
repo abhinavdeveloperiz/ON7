@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<!-- HERO -->
+<section class="relative h-[300px] md:h-[400px] w-full overflow-hidden">
+    <img src="https://media.istockphoto.com/id/1030383314/photo/little-kids-at-a-halloween-party.jpg?s=612x612&w=0&k=20&c=Mm2_4vNvoNZmMTbReICz4uZp29aVwIffqoXKhygZMwQ="
+         class="absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-black/60"></div>
+
+    <div class="relative z-10 h-full flex flex-col items-center justify-center text-center text-white px-6">
+        <h1 class="text-4xl md:text-6xl font-bold uppercase">About ON7</h1>
+        <p class="text-lg md:text-xl mt-3 text-gray-200">Where Comfort Meets Premium Kids Fashion</p>
+    </div>
+</section>
+
+
+<!-- BRAND STORY -->
+<section class="max-w-7xl mx-auto px-6 py-16">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+        
+        <!-- Image -->
+        <img src="https://media.istockphoto.com/id/956002732/photo/little-cute-girl-in-dress.jpg?s=612x612&w=0&k=20&c=zpn86EPE9nttoARCw6OvgxI_t34f0cv35ODBZLYZSRo="
+             class="rounded-2xl shadow-lg object-cover w-full h-[350px]">
+
+        <!-- Content -->
+        <div>
+            <h2 class="text-3xl font-bold uppercase mb-4">Our Story</h2>
+            <p class="text-gray-700 text-lg leading-relaxed text-justify">
+                ON7 was created with a single mission — to provide kids with 
+                premium, ultra-soft, and stylish clothing made from the highest-quality fabrics.
+                Our collections blend modern design with unmatched comfort, ensuring every child feels 
+                confident, free, and fashionable.
+            </p>
+            <p class="text-gray-700 mt-4 text-justify">
+                From <strong>100% cotton shirts</strong> to <strong>95% cotton oversized T-shirts</strong>, 
+                <strong>80% cotton hoodies, joggers, and shorts</strong> — every ON7 product is crafted with 
+                attention to detail and made for everyday adventures.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+
+<!-- VALUES SECTION -->
+<section class="bg-gray-50 py-16">
+    <div class="max-w-7xl mx-auto px-6">
+
+        <h2 class="text-3xl font-bold text-center mb-12 uppercase">What We Stand For</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+
+            <!-- Quality -->
+            <div class="text-center p-6">
+                <i class="fa-solid fa-star text-4xl text-yellow-500 mb-4"></i>
+                <h3 class="font-bold text-xl">Premium Quality</h3>
+                <p class="text-gray-600 mt-2">
+                    We use the finest cotton blends to ensure durability, breathability, 
+                    and long-lasting comfort.
+                </p>
+            </div>
+
+            <!-- Comfort -->
+            <div class="text-center p-6">
+                <i class="fa-solid fa-child-reaching text-4xl text-blue-500 mb-4"></i>
+                <h3 class="font-bold text-xl">Superior Comfort</h3>
+                <p class="text-gray-600 mt-2">
+                    Designed for movement — our oversized cuts and soft fabrics 
+                    give a feather-light wearing experience.
+                </p>
+            </div>
+
+            <!-- Design -->
+            <div class="text-center p-6">
+                <i class="fa-solid fa-shirt text-4xl text-red-500 mb-4"></i>
+                <h3 class="font-bold text-xl">Modern Designs</h3>
+                <p class="text-gray-600 mt-2">
+                    Trendy colors, sleek fits, and minimalist styles for boys & girls.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+
+<!-- PRODUCT SPECIALITIES -->
+<section class="max-w-7xl mx-auto px-6 py-16">
+
+    <h2 class="text-3xl font-bold uppercase text-center mb-10">What Makes ON7 Special?</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- T-Shirts -->
+        <div class="p-6 border rounded-2xl shadow-sm">
+            <i class="fa-solid fa-t text-3xl text-black mb-3"></i>
+            <h3 class="font-semibold text-xl mb-2">Oversized T-Shirts</h3>
+            <p class="text-gray-700 text-sm">
+                95% cotton, peach-finished fabric, premium stitches, ultra-soft touch.
+            </p>
+        </div>
+
+        <!-- Hoodies -->
+        <div class="p-6 border rounded-2xl shadow-sm">
+            <i class="fa-solid fa-hoodie text-3xl text-black mb-3"></i>
+            <h3 class="font-semibold text-xl mb-2">Zip Hoodies</h3>
+            <p class="text-gray-700 text-sm">
+                80% cotton fleece blend for warmth, softness, and durability.
+            </p>
+        </div>
+
+        <!-- Joggers -->
+        <div class="p-6 border rounded-2xl shadow-sm">
+            <i class="fa-solid fa-person-running text-3xl text-black mb-3"></i>
+            <h3 class="font-semibold text-xl mb-2">Joggers</h3>
+            <p class="text-gray-700 text-sm">
+                Oversized fit, premium soft cotton, built for daily movement.
+            </p>
+        </div>
+
+        <!-- Shirts -->
+        <div class="p-6 border rounded-2xl shadow-sm">
+            <i class="fa-solid fa-shirt text-3xl text-black mb-3"></i>
+            <h3 class="font-semibold text-xl mb-2">Cotton Shirts</h3>
+            <p class="text-gray-700 text-sm">
+                100% cotton batiste with premium finish and logo stitching.
+            </p>
+        </div>
+
+        <!-- Shorts -->
+        <div class="p-6 border rounded-2xl shadow-sm">
+            <i class="fa-solid fa-scissors text-3xl text-black mb-3"></i>
+            <h3 class="font-semibold text-xl mb-2">Shorts</h3>
+            <p class="text-gray-700 text-sm">
+                Breathable cotton blend, stylish oversized fit, made for comfort.
+            </p>
+        </div>
+
+        <!-- Tennis Dresses -->
+        <div class="p-6 border rounded-2xl shadow-sm">
+            <i class="fa-solid fa-shirt-long-sleeve text-3xl text-black mb-3"></i>
+            <h3 class="font-semibold text-xl mb-2">Tennis Dresses</h3>
+            <p class="text-gray-700 text-sm">
+                Soft 95% cotton blend, contrast collars, sporty-chic style.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+
+<!-- TIMELINE -->
+<section class="bg-black text-white py-16">
+    <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-3xl font-bold mb-10 uppercase text-center">Our Journey</h2>
+
+        <div class="space-y-10">
+
+            <div class="flex items-start gap-4">
+                <i class="fa-solid fa-rocket text-3xl text-yellow-300"></i>
+                <div>
+                    <h3 class="font-semibold text-xl">2022 — The Beginning</h3>
+                    <p class="text-gray-300 mt-1">ON7 was founded with the vision to redefine kids’ fashion.</p>
+                </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+                <i class="fa-solid fa-shirt text-3xl text-pink-300"></i>
+                <div>
+                    <h3 class="font-semibold text-xl">2023 — Product Innovation</h3>
+                    <p class="text-gray-300 mt-1">Launched premium oversized tees and cotton shirts.</p>
+                </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+                <i class="fa-solid fa-children text-3xl text-blue-300"></i>
+                <div>
+                    <h3 class="font-semibold text-xl">2024 — Expanded Kids Categories</h3>
+                    <p class="text-gray-300 mt-1">Introduced hoodies, shorts, joggers & tennis dresses.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+<!-- CTA -->
+<section class="py-16 text-center">
+    <h2 class="text-3xl font-bold uppercase">Experience the ON7 Comfort</h2>
+    <p class="text-gray-700 mt-2 mb-6">Shop premium kids’ apparel built for comfort, style, and confidence.</p>
+    <a href="/products"
+       class="px-10 py-3 bg-black text-white rounded-lg font-semibold hover:bg-gray-800 transition">
+        Explore Our Collection
+    </a>
+</section>
+
+{% endblock %}

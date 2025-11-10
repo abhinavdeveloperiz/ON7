@@ -1,0 +1,303 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0 ,maximum-scale=1.0, user-scalable=no">
+    <title>ON7</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="{% static 'images/icon.png' %}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/icon.png' %}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/icon.png' %}">
+    <meta name="msapplication-TileImage" content="{% static 'images/icon.png' %}">
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'pink': '#e65ba9',
+                        'lightpink': '#FDEEF4',
+                        'navy': '#13214a',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* NAV BLACK-WHITE ANIMATION */
+        .animated-border {
+            border-color: black;
+            animation: borderColorChange 5s linear infinite;
+        }
+
+        @keyframes borderColorChange {
+            0% {
+                border-color: black;
+            }
+
+            50% {
+                border-color: white;
+            }
+
+            100% {
+                border-color: black;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Page Loader -->
+    <div id="loader" class="fixed inset-0 flex items-center justify-center bg-white z-50">
+        <img src="{% static 'images/logo.png' %}" class="w-32 animate-bounce" alt="Loading...">
+    </div>
+
+    <script>
+        window.addEventListener('load', () => {
+            document.getElementById('loader').style.display = 'none';
+            document.getElementById('content').classList.remove('hidden');
+        });
+    </script>
+
+
+    <div class="fixed bottom-6 right-4 flex flex-col items-end gap-4 z-50">
+
+        <a href="{% url 'cart' %}" class="relative bg-white border-2 border-black text-black w-14 h-14 
+    rounded-full flex items-center justify-center shadow-lg transition hover:bg-gray-100">
+
+            <!-- Cart Icon -->
+            <i class="fas fa-shopping-cart text-2xl"></i>
+
+
+            <span class="absolute -top-1 -right-1 bg-red-600 text-white text-xs font-bold 
+                 w-5 h-5 flex items-center justify-center rounded-full shadow">
+                2
+            </span>
+
+        </a>
+
+
+        <a href="tel:+917996189999"
+            class="bg-black text-white px-5 h-14 rounded-full flex items-center justify-center shadow-lg transition hover:bg-gray-800">
+            <i class="fas fa-phone-alt text-xl"></i>
+        </a>
+
+        <a href="https://wa.me/917996189999" target="_blank"
+            class="bg-black text-white px-5 h-14 rounded-full flex items-center justify-center shadow-lg transition hover:bg-gray-800">
+            <i class="fab fa-whatsapp text-2xl"></i>
+        </a>
+
+    </div>
+
+
+
+
+    <!-- ✅ HEADER -->
+    <header class="fixed inset-x-0 mt-4 top-0 z-30 mx-auto w-3/4 
+    border-4 bg-white/80 py-1 rounded-3xl shadow backdrop-blur-lg animated-border">
+
+        <div class="px-4">
+            <div class="flex items-center justify-between">
+
+                <!-- ✅ Logo -->
+                <div class="flex shrink-0">
+                    <a href="{% url 'home' %}">
+                        <img class="h-12 w-auto" src="{% static 'images/logo.png' %}" alt="Logo">
+                    </a>
+                </div>
+
+                <div class="hidden md:flex flex-grow mx-6">
+                    <form action="{% url 'product_list' %}" method="get" class="w-full">
+                        <input type="text" name="q" placeholder="Search products..."
+                            class="w-full px-4 py-2 rounded-full border border-gray-300 focus:ring-black focus:border-black outline-none">
+                    </form>
+                </div>
+
+                <div class="block md:hidden flex-grow mx-3">
+                    <form action="{% url 'product_list' %}" method="get" class="w-full">
+                        <input type="text" name="q" placeholder="Search..."
+                            class="w-full px-3 py-1.5 rounded-full border border-gray-300 text-sm focus:ring-black focus:border-black outline-none">
+                    </form>
+                </div>
+
+                <nav class="hidden md:flex items-center gap-5">
+
+                    <a href="{% url 'home' %}"
+                        class="nav-link px-3 py-1 text-sm font-medium hover:text-white hover:bg-black rounded-lg uppercase">Home</a>
+
+                    <a href="{% url 'product_list' %}"
+                        class="nav-link px-3 py-1 text-sm font-medium hover:text-white hover:bg-black rounded-lg uppercase">Products</a>
+
+                    <a href="{% url 'cart' %}"
+                        class="nav-link px-3 py-1 text-sm font-medium hover:text-white hover:bg-black rounded-lg uppercase">Cart</a>
+
+                    <a href="{% url 'my_orders' %}"
+                        class="nav-link px-3 py-1 text-sm font-medium hover:text-white hover:bg-black rounded-lg uppercase">My
+                        Orders</a>
+
+                    <a href="{% url 'about' %}"
+                        class="nav-link px-3 py-1 text-sm font-medium hover:text-white hover:bg-black rounded-lg uppercase">About</a>
+
+                    <a href="{% url 'contact' %}"
+                        class="nav-link px-3 py-1 text-sm font-medium hover:text-white hover:bg-black rounded-lg uppercase">Contact</a>
+
+                    <a href="{% url 'my_account' %}"
+                        class="nav-link border-2 border-black px-3 py-1 text-sm font-medium hover:text-white hover:bg-black rounded-full flex items-center gap-2">
+                        <i class="fa-solid fa-user text-base "></i>
+                    </a>
+
+                </nav>
+
+                <!-- ✅ Mobile Menu Button -->
+                <button id="menu-toggle" class="md:hidden p-2 text-gray-700 hover:bg-gray-100 rounded-lg">
+                    <svg id="menu-icon" class="h-6 w-6" fill="none" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+
+            </div>
+
+            <!-- ✅ Mobile Dropdown Menu -->
+            <div id="mobile-menu" class="hidden flex-col mt-3 space-y-3 md:hidden">
+
+
+
+                <a href="{% url 'home' %}" class="block px-4 py-2 hover:bg-gray-100 uppercase">Home</a>
+                <a href="{% url 'product_list' %}" class="block px-4 py-2 hover:bg-gray-100 uppercase">Products</a>
+                <a href="{% url 'cart' %}" class="block px-4 py-2 hover:bg-gray-100 uppercase">Cart</a>
+                <a href="{% url 'my_orders' %}" class="block px-4 py-2 hover:bg-gray-100 uppercase">My Orders</a>
+                <a href="{% url 'about' %}" class="block px-4 py-2 hover:bg-gray-100 uppercase">About</a>
+                <a href="{% url 'contact' %}" class="block px-4 py-2 hover:bg-gray-100 uppercase">Contact</a>
+                <a href="{% url 'my_account' %}"
+                    class="border-2 border-black rounded-full flex items-center gap-2 px-4 py-2 hover:bg-gray-100 uppercase">
+
+                    <i class="fa-solid fa-user text-base"></i>
+
+                    <span class="text-sm font-medium">User Name</span>
+                    
+                </a>
+
+
+            </div>
+        </div>
+    </header>
+
+
+
+
+    {% block content %}
+    {% endblock %}
+
+
+    <!-- ✅ FOOTER -->
+    <footer class="text-white py-12 border-t-4 border-white relative bg-black">
+
+        <div class="absolute inset-0 bg-cover bg-center bg-fixed "
+            style="background-image: url('https://img.freepik.com/free-vector/background-line-abstract-luxury-gradient_483537-3303.jpg?semt=ais_hybrid&w=740&q=80');">
+        </div>
+
+        <!-- ✅ Dark overlay to improve readability -->
+        <div class="absolute inset-0 bg-black/0"></div>
+
+        <!-- ✅ Footer Content -->
+        <div class="relative max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            <!-- Contact -->
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Contact</h4>
+                <p class="font-medium">Dubai</p>
+                <p>info@ON7.com</p>
+                <p>+91 7996189999</p>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                <ul class="space-y-2">
+                    <li><a href="{% url 'home' %}" class="hover:underline">Home</a></li>
+                    <li><a href="{% url 'about' %}" class="hover:underline">About Us</a></li>
+                    <li><a href="{% url 'product_list' %}" class="hover:underline">Products</a></li>
+                    <li><a href="{% url 'cart' %}" class="hover:underline">Cart</a></li>
+                    <li><a href="{% url 'my_orders' %}" class="hover:underline">My Orders</a></li>
+                    <li><a href="{% url 'my_account' %}" class="hover:underline">My Account</a></li>
+                    <li><a href="{% url 'contact' %}" class="hover:underline">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Address -->
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Address</h4>
+                <p class="font-medium">Dubai</p>
+                <!-- <p>123 Beauty Street</p>
+                <p>Bengaluru, Karnataka, India</p>
+                <p>PIN - 560001</p> -->
+            </div>
+
+        </div>
+
+        <!-- Bottom Section -->
+        <div class="relative mt-10 pt-8 text-center text-gray-300">
+
+            <p class="text-sm">© {% now 'Y' %} ON7 — All Rights Reserved.</p>
+
+            <div class="mt-6 flex justify-center gap-4 text-sm">
+                <a href="/privacy" class="hover:text-white transition">Privacy Policy</a>
+                <span>|</span>
+                <a href="/terms" class="hover:text-white transition">Terms & Conditions</a>
+            </div>
+
+            <div class="pb-6"></div>
+
+            <p class="mt-2 text-sm text-gray-300">Developed By
+                <a href="#" class="text-white">Inspirezesttechnologies Pvt Ltd</a>
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+
+    <!-- Mobile Menu Script -->
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+
+    <!-- AOS Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            AOS.init({
+                duration: 800,
+                easing: "ease-in-out",
+                once: true,
+            });
+        });
+    </script>
+
+</body>
+
+</html>

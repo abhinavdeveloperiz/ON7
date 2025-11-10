@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+
+
+<section class="relative h-[300px] md:h-[400px] w-full overflow-hidden">
+    <img src="https://media.istockphoto.com/id/1030383314/photo/little-kids-at-a-halloween-party.jpg?s=612x612&w=0&k=20&c=Mm2_4vNvoNZmMTbReICz4uZp29aVwIffqoXKhygZMwQ="
+         class="absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-black/60"></div>
+
+    <div class="relative z-10 h-full flex flex-col items-center justify-center text-center text-white px-6">
+        <h1 class="text-4xl md:text-6xl font-bold uppercase">Hi Abhinav</h1>
+        <p class="text-lg md:text-xl mt-3 text-gray-200">Manage your profile • Orders • Cart • Settings</p>
+    </div>
+</section>
+
+
+<!-- ACCOUNT OVERVIEW GRID -->
+<section class="max-w-7xl mx-auto px-6 py-16">
+
+    <!-- Profile Card -->
+    <div class="bg-white p-8 rounded-2xl shadow-lg flex flex-col items-center border mb-12">
+        <div class="w-24 h-24 bg-gray-200 rounded-full flex items-center justify-center shadow">
+            <i class="fa-solid fa-user text-4xl text-gray-600"></i>
+        </div>
+
+        <h2 class="text-2xl font-bold mt-4">ABHINAV M</h2>
+        <p class="text-gray-600 text-sm">abhinavvvv.m@gmail.com</p>
+
+        <a href="/logout"
+           class="mt-6 px-6 py-2 bg-red-600 text-white rounded-lg font-semibold hover:bg-red-700 transition">
+            Logout
+        </a>
+    </div>
+
+
+    <!-- Dashboard Blocks -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- My Orders -->
+        <a href="/my-orders"
+           class="group bg-white border p-8 rounded-2xl shadow-lg hover:shadow-xl transition block">
+            <i class="fa-solid fa-box text-4xl mb-4 "></i>
+            <h3 class="text-2xl font-bold mb-2">My Orders</h3>
+            <p class="text-gray-600 text-sm">Track orders, check history & manage returns.</p>
+        </a>
+
+        <!-- My Cart -->
+        <a href="/cart"
+           class="group bg-white border p-8 rounded-2xl shadow-lg hover:shadow-xl transition block">
+            <i class="fa-solid fa-cart-shopping text-4xl mb-4 text-black group-hover:text-gray-800"></i>
+            <h3 class="text-2xl font-bold mb-2">My Cart</h3>
+            <p class="text-gray-600 text-sm">View your cart items & checkout easily.</p>
+        </a>
+
+      
+   
+
+
+
+        <!-- Support -->
+        <a href="/contact"
+           class="group bg-white border p-8 rounded-2xl shadow-lg hover:shadow-xl transition block">
+            <i class="fa-solid fa-headset text-4xl mb-4 text-black"></i>
+            <h3 class="text-2xl font-bold mb-2">Support</h3>
+            <p class="text-gray-600 text-sm">Need help? Reach out to our support team.</p>
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
